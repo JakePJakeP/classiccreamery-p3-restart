@@ -55,6 +55,13 @@ class EmployeeScopeTest < ActiveSupport::TestCase
       assert_equal 1, Employee.admins.size
       assert_equal [@alex], Employee.admins
     end
-   
+
+    # test the scope 'search'
+    should "return employees whose first or last name starts with term" do
+      assert_equal [@alex], Employee.search("Alex")
+      assert_equal [@alex], Employee.search("Hei")
+      assert_includes Employee.search("e").map(&:last_name), "Heimann"
+    end
+
   end
 end

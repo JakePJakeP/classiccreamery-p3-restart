@@ -58,5 +58,53 @@ class EmployeeMethodTest < ActiveSupport::TestCase
       destroy_stores
     end
 
+    should "return employee when username and password are valid" do
+      emp = Employee.authenticate("alex", "secret")
+      assert_equal @alex, emp
+    end
+
+    should "return false when password is wrong" do
+      assert_equal false, Employee.authenticate("alex", "wrong")
+    end
+
+    should "return false when username not found" do
+      assert_equal false, Employee.authenticate("nobody", "secret")
+    end
+
+    should "instance authenticate returns self when password matches" do
+      assert_equal @alex, @alex.authenticate("secret")
+    end
+
+    should "instance authenticate returns false when password does not match" do
+      assert_equal false, @alex.authenticate("wrong")
+    end
+
+    should "return nil for current_pay_grade when employee has no current assignment" do
+      assert_nil @alex.current_pay_grade
+    end
+
+    should "return pay grade level string for current_pay_grade when employee has current assignment" do
+      create_stores
+      create_pay_grades
+      create_assignments
+      assert_equal "C1", @kathryn.current_pay_grade
+      destroy_assignments
+      destroy_stores
+    end
+
+    should "return nil for pay_grade_on when no assignment for date" do
+      assert_nil @alex.pay_grade_on(5.years.ago.to_date)
+    end
+
+    should "return pay grade level for pay_grade_on when assignment exists for date" do
+      create_stores
+      create_pay_grades
+      create_assignments
+      date_in_range = 2.months.ago.to_date
+      assert_equal "C1", @kathryn.pay_grade_on(date_in_range)
+      destroy_assignments
+      destroy_stores
+    end
+
   end
 end
