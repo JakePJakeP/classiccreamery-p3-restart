@@ -6,6 +6,7 @@ class AssignmentScopeTest < ActiveSupport::TestCase
     setup do 
       create_stores
       create_employees
+      create_pay_grades
       create_assignments
     end
 
@@ -62,6 +63,11 @@ class AssignmentScopeTest < ActiveSupport::TestCase
       assert_equal 0, Assignment.past.for_employee(@cindy).size
     end
 
+    should "have a scope for_pay_grade that returns assignments for a given pay grade" do
+      assert_equal 6, Assignment.for_pay_grade(@c1).size
+      assert_equal [], Assignment.for_pay_grade(@c0).to_a
+      assert_equal [@assign_ed, @assign_ralph, @assign_cindy, @assign_ben, @promote_ben, @assign_kathryn], Assignment.for_pay_grade(@c1).to_a
+    end
 
   end
 end
