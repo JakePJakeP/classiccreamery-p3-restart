@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_031819) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_034639) do
   create_table "assignments", force: :cascade do |t|
     t.integer "employee_id", null: false
     t.date "end_date"
@@ -27,9 +27,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_031819) do
     t.date "date_of_birth"
     t.string "first_name"
     t.string "last_name"
+    t.string "password_digest"
     t.string "phone"
     t.integer "role"
     t.string "ssn"
+    t.string "username"
   end
 
   create_table "pay_grade_rates", force: :cascade do |t|

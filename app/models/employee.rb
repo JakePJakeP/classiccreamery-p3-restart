@@ -2,9 +2,12 @@ class Employee < ApplicationRecord
   include Validations
   include Activeable::InstanceMethods
   extend Activeable::ClassMethods
-  
+  include Deletions
+
+  has_secure_password
+
   # Relationships
-  has_many :assignments 
+  has_many :assignments, dependent: :destroy
   has_many :stores, through: :assignments
 
   # Enums
@@ -20,11 +23,15 @@ class Employee < ApplicationRecord
   scope :search,          ->(term) { where('first_name LIKE ? OR last_name LIKE ?', "#{term}%", "#{term}%") }
 
   # Validations
-  validates_presence_of :first_name, :last_name, :ssn, :date_of_birth, :phone, :role
+  validates_presence_of :first_name, :last_name, :ssn, :date_of_birth, :phone, :role, :username
+  validates_presence_of :password, on: :create
+  validates_confirmation_of :password
+  validates_length_of :password, minimum: 4, allow_blank: true
   validates_date :date_of_birth, :on_or_before => lambda { 14.years.ago }, on_or_before_message: 'must be at least 14 years old'
   validates_format_of :phone, with: /\A(\d{10}|\(?\d{3}\)?[-. ]\d{3}[-.]\d{4})\z/, message: 'should be 10 digits (area code needed) and delimited with dashes only'
   validates_format_of :ssn, with: /\A\d{3}[- ]?\d{2}[- ]?\d{4}\z/, message: 'should be 9 digits and delimited with dashes only'
   validates_uniqueness_of :ssn
+  validates_uniqueness_of :username, case_sensitive: false
 
   # Other methods
   def name
@@ -45,8 +52,38 @@ class Employee < ApplicationRecord
     curr_assignment.first   # return as a single object, not an array
   end
 
+  def self.authenticate(username, password)
+    employee = find_by(username: username)
+    employee&.authenticate(password) || false
+  end
+
+  def current_pay_grade
+    current_assignment&.pay_grade&.level
+  end
+
+  def pay_grade_on(date)
+    assignments.for_date(date).first&.pay_grade&.level
+  end
+
   # Callbacks
   before_save -> { strip_nondigits_from(:phone) }
   before_save -> { strip_nondigits_from(:ssn) }
+  before_destroy :allow_destroy_only_if_never_worked_shift
+
+  private
+
+  def allow_destroy_only_if_never_worked_shift
+    if Object.const_defined?("Shift")
+      assignment_ids = assignments.pluck(:id)
+      worked_shift_exists = Shift.where(assignment_id: assignment_ids).where(status: [:started, :finished]).exists?
+      if worked_shift_exists
+        cannot_destroy_object
+        return
+      end
+      Shift.where(assignment_id: assignment_ids, status: :pending).destroy_all
+    end
+    curr = current_assignment
+    curr.update_column(:end_date, Date.current) if curr.present?
+  end
 
 end
