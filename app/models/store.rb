@@ -6,6 +6,8 @@ class Store < ApplicationRecord
   # Relationships
   has_many :assignments
   has_many :employees, through: :assignments
+  has_many :shifts, through: :assignments
+  
 
   # Scopes
   scope :alphabetical, -> { order('name') }

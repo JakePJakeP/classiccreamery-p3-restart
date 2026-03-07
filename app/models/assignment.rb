@@ -6,6 +6,7 @@ class Assignment < ApplicationRecord
   belongs_to :store
   belongs_to :employee
   belongs_to :pay_grade
+  has_many :shifts 
 
   # Scopes
   scope :current,       -> { where('end_date IS NULL') }
@@ -17,13 +18,15 @@ class Assignment < ApplicationRecord
   scope :for_employee,  ->(employee) { where("employee_id = ?", employee.id) }
   scope :for_role,      ->(role) { joins(:employee).where("role = ?", Employee.roles[role]) }
   scope :for_date,      ->(date) { where("start_date <= ? AND (end_date > ? OR end_date IS NULL)", date, date) }
+  scope :for_pay_grade, ->(pay_grade) { where("pay_grade_id = ?", pay_grade.id) }
 
   # Validations
-  validates_presence_of :store_id, :employee_id, :start_date
+  validates_presence_of :store_id, :employee_id, :pay_grade_id, :start_date
   validates_date :start_date, on_or_before: ->{ Date.current }, on_or_before_message: "cannot be in the future"
   validates_date :end_date, after: :start_date, on_or_before: ->{ Date.current }, allow_blank: true
   validate ->{ is_active_in_system(:employee) }
   validate ->{ is_active_in_system(:store) }
+  validate ->{ is_active_in_system(:pay_grade) }
 
 
   # Callbacks
