@@ -10,13 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2022_12_26_201201) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_031819) do
   create_table "assignments", force: :cascade do |t|
     t.integer "employee_id", null: false
     t.date "end_date"
+    t.integer "pay_grade_id", null: false
     t.date "start_date"
     t.integer "store_id", null: false
     t.index ["employee_id"], name: "index_assignments_on_employee_id"
+    t.index ["pay_grade_id"], name: "index_assignments_on_pay_grade_id"
     t.index ["store_id"], name: "index_assignments_on_store_id"
   end
 
@@ -30,6 +32,23 @@ ActiveRecord::Schema[8.1].define(version: 2022_12_26_201201) do
     t.string "ssn"
   end
 
+  create_table "pay_grade_rates", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "end_date"
+    t.integer "pay_grade_id", null: false
+    t.decimal "rate"
+    t.date "start_date"
+    t.datetime "updated_at", null: false
+    t.index ["pay_grade_id"], name: "index_pay_grade_rates_on_pay_grade_id"
+  end
+
+  create_table "pay_grades", force: :cascade do |t|
+    t.boolean "active"
+    t.datetime "created_at", null: false
+    t.string "level"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "stores", force: :cascade do |t|
     t.boolean "active", default: true
     t.string "city"
@@ -41,5 +60,7 @@ ActiveRecord::Schema[8.1].define(version: 2022_12_26_201201) do
   end
 
   add_foreign_key "assignments", "employees"
+  add_foreign_key "assignments", "pay_grades"
   add_foreign_key "assignments", "stores"
+  add_foreign_key "pay_grade_rates", "pay_grades"
 end
