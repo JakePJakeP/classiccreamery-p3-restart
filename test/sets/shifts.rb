@@ -12,7 +12,7 @@ module Contexts
       @shift_cindy = FactoryBot.create(:shift, assignment: @assign_cindy, date: 1.day.from_now.to_date)
 
       # manager shifts (started, but not finished)
-      @shift_kathryn = FactoryBot.create(:shift, assignment: @assign_kathryn, status: 2, start_time: Time.local(2000, 1, 1, 12, 0, 0), end_time: Time.local(2000, 1, 1, 14, 0, 0))
+      @shift_kathryn = FactoryBot.create(:shift, assignment: @assign_kathryn, status: 2)
     end
     
     def destroy_shifts

@@ -1,5 +1,3 @@
-require Rails.root.join("lib", "exceptions").to_s
-
 class DateRange
   def initialize(*dates)
     # exception for no args passed or args not a date

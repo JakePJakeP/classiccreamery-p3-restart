@@ -56,7 +56,7 @@ class PayGradeTest < ActiveSupport::TestCase
     end
 
     should "return the current rate when pay grade has a current rate" do
-      skip "PayGradeRate not in checkpoint" unless Object.const_defined?("PayGradeRate")
+      skip "PayGradeRate not required for checkpoint" unless Object.const_defined?("PayGradeRate")
       create_pay_grade_rates
       assert_equal @c1_t2, @c1.current_rate
       assert_equal 9.75, @c1.current_rate.rate
