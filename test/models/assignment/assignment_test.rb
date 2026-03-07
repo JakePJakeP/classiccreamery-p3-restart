@@ -5,7 +5,7 @@ class AssignmentTest < ActiveSupport::TestCase
   should belong_to(:store)
   should belong_to(:employee)
   should belong_to(:pay_grade)
-  should have_many(:shifts) if Object.const_defined?("Shift")
+  should have_many(:shifts)
 
   should validate_presence_of(:store_id)
   should validate_presence_of(:employee_id)
