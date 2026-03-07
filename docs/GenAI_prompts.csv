@@ -1,2 +1,10 @@
-﻿File,Tool,Method_Name,Prompt(s)_Used
-ExampleFile,ChatGPT,ExampleMethod,My prompt was… Replace this row with your real first use of Gen AI
+File,Tool,Method_Name,Prompt(s)_Used
+app/models/employee.rb,ChatGPT,Employee Phase 3,Authenticate class method; current_pay_grade and pay_grade_on return level string; allow_destroy_only_if_never_worked_shift callback; Deletions include
+test/models/employee/employee_method_test.rb,ChatGPT,Employee methods,Add tests for authenticate (instance/class), current_pay_grade, pay_grade_on
+test/models/employee/employee_destroy_test.rb,ChatGPT,Employee destroy,New test file for delete-if-never-worked-shift callback coverage
+test/models/assignment/assignment_validation_test.rb,ChatGPT,Assignment validation,Add create_pay_grades; pay_grade on builds; test non-active pay grade invalid
+test/models/assignment/assignment_scope_test.rb,ChatGPT,Assignment scopes,Add create_pay_grades; test for_pay_grade scope
+test/models/assignment/assignment_callback_test.rb,ChatGPT,Assignment callback,Add create_pay_grades and pay_grade to creates; test nil current_assignment branch
+test/sets/assignments.rb,ChatGPT,Assignment context,Add pay_grade to all assignment creates (use @c1 or fallback)
+test/sets/pay_grades.rb,ChatGPT,Pay grade context,Fix active flag: add active: true for @m1 @m2 @c1 @c2 @c3 so assignments validate
+test/sets/abilities.rb,ChatGPT,Ability constant,Use ::Ability.new(...) so constant resolves to top-level Ability class
