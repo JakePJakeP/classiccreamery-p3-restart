@@ -17,7 +17,7 @@ module ClassicCreamery
     # in config/environments, which are processed later.
 
     # config.autoload_paths += Dir["#{config.root}/lib/**/"]  # include all subdirectories
-    config.eager_load_paths += %W[#{config.root}/lib]
+    # Do not eager load lib/tasks (Populator uses Tasks::Helpers path but defines Populator::*)
     config.eager_load_paths += %W[#{config.root}/lib/filters]
     config.eager_load_paths += %W[#{config.root}/lib/helpers]
 

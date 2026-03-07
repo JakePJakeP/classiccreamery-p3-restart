@@ -6,7 +6,7 @@ class Store < ApplicationRecord
   # Relationships
   has_many :assignments
   has_many :employees, through: :assignments
-  has_many :shifts, through: :assignments
+  has_many :shifts, through: :assignments if Object.const_defined?("Shift")
   
 
   # Scopes

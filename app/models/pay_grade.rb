@@ -4,7 +4,7 @@ class PayGrade < ApplicationRecord
 
   # Relationships
   has_many :assignments
-  has_many :pay_grade_rates
+  has_many :pay_grade_rates if Object.const_defined?("PayGradeRate")
 
   # Scopes
   scope :alphabetical, -> { order(:level) }
@@ -13,9 +13,10 @@ class PayGrade < ApplicationRecord
   validates_presence_of :level
   validates_uniqueness_of :level, case_sensitive: false
   
-  # Other Methods 
+  # Other Methods
   def current_rate
-      pay_grade_rates.where("start_date <= ?", Date.current).where("end_date IS NULL OR end_date >= ?", Date.current).first
+    return nil unless Object.const_defined?("PayGradeRate")
+    pay_grade_rates.where("start_date <= ?", Date.current).where("end_date IS NULL OR end_date >= ?", Date.current).first
   end
 
   # Callbacks

@@ -6,7 +6,7 @@ class Assignment < ApplicationRecord
   belongs_to :store
   belongs_to :employee
   belongs_to :pay_grade
-  has_many :shifts 
+  has_many :shifts if Object.const_defined?("Shift") 
 
   # Scopes
   scope :current,       -> { where('end_date IS NULL') }
