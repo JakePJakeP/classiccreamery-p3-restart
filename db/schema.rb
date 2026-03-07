@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_034639) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_07_101847) do
   create_table "assignments", force: :cascade do |t|
     t.integer "employee_id", null: false
     t.date "end_date"
@@ -51,6 +51,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_034639) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "shifts", force: :cascade do |t|
+    t.integer "assignment_id", null: false
+    t.datetime "created_at", null: false
+    t.date "date"
+    t.time "end_time"
+    t.text "notes"
+    t.time "start_time"
+    t.integer "status"
+    t.datetime "updated_at", null: false
+    t.index ["assignment_id"], name: "index_shifts_on_assignment_id"
+  end
+
   create_table "stores", force: :cascade do |t|
     t.boolean "active", default: true
     t.string "city"
@@ -65,4 +77,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_07_034639) do
   add_foreign_key "assignments", "pay_grades"
   add_foreign_key "assignments", "stores"
   add_foreign_key "pay_grade_rates", "pay_grades"
+  add_foreign_key "shifts", "assignments"
 end

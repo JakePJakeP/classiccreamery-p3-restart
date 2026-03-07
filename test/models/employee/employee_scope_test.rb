@@ -60,7 +60,7 @@ class EmployeeScopeTest < ActiveSupport::TestCase
     should "return employees whose first or last name starts with term" do
       assert_equal [@alex], Employee.search("Alex")
       assert_equal [@alex], Employee.search("Hei")
-      assert_includes Employee.search("e").map(&:last_name), "Heimann"
+      assert_includes Employee.search("e").map(&:first_name), "Ed"
     end
 
   end

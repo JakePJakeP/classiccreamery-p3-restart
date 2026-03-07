@@ -2,12 +2,12 @@ module Contexts
   module PayGrades
 
     def create_pay_grades
-      @m1 = FactoryBot.create(:pay_grade, level: "M1")
-      @m2 = FactoryBot.create(:pay_grade, level: "M2")
+      @m1 = FactoryBot.create(:pay_grade, level: "M1", active: true)
+      @m2 = FactoryBot.create(:pay_grade, level: "M2", active: true)
       @c0 = FactoryBot.create(:pay_grade, level: "C0", active: false)
-      @c1 = FactoryBot.create(:pay_grade, level: "C1")
-      @c2 = FactoryBot.create(:pay_grade, level: "C2")
-      @c3 = FactoryBot.create(:pay_grade, level: "C3")
+      @c1 = FactoryBot.create(:pay_grade, level: "C1", active: true)
+      @c2 = FactoryBot.create(:pay_grade, level: "C2", active: true)
+      @c3 = FactoryBot.create(:pay_grade, level: "C3", active: true)
     end
     
     def destroy_pay_grades
