@@ -4,6 +4,8 @@ class EmployeeTest < ActiveSupport::TestCase
   # Matchers
   should have_many(:assignments)
   should have_many(:stores).through(:assignments)
+  should have_many(:pay_grades).through(:assignments)
+  should have_many(:pay_grade_rates).through(:pay_grades)
 
   # Test basic validations
   should validate_presence_of(:first_name)

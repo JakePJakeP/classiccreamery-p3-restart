@@ -106,5 +106,38 @@ class EmployeeMethodTest < ActiveSupport::TestCase
       destroy_stores
     end
 
+    should "return nil for current_pay_rate when employee has no current assignment" do
+      assert_nil @alex.current_pay_rate
+    end
+
+    should "return nil for pay_rate_on when no assignment for date" do
+      assert_nil @alex.pay_rate_on(5.years.ago.to_date)
+    end
+
+    should "return current pay rate when employee has current assignment and pay grade has rate" do
+      skip "PayGradeRate not required for checkpoint" unless Object.const_defined?("PayGradeRate")
+      create_stores
+      create_pay_grades
+      create_pay_grade_rates
+      create_assignments
+      assert_equal 9.75, @kathryn.current_pay_rate
+      destroy_assignments
+      destroy_pay_grade_rates
+      destroy_stores
+    end
+
+    should "return pay rate for pay_rate_on when assignment and rate exist for date" do
+      skip "PayGradeRate not required for checkpoint" unless Object.const_defined?("PayGradeRate")
+      create_stores
+      create_pay_grades
+      create_pay_grade_rates
+      create_assignments
+      date_in_range = 2.months.ago.to_date
+      assert_equal 9.75, @kathryn.pay_rate_on(date_in_range)
+      destroy_assignments
+      destroy_pay_grade_rates
+      destroy_stores
+    end
+
   end
 end

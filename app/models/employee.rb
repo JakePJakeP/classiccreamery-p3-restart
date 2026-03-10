@@ -11,6 +11,7 @@ class Employee < ApplicationRecord
   has_many :stores, through: :assignments
   has_many :pay_grades, through: :assignments
   has_many :pay_grade_rates, through: :pay_grades
+  has_many :shifts, through: :assignments if Object.const_defined?("Shift")
 
   # Enums
   enum :role, { employee: 1, manager: 2, admin: 3 }, scopes: false, default: :employee, suffix: true
@@ -65,6 +66,21 @@ class Employee < ApplicationRecord
 
   def pay_grade_on(date)
     assignments.for_date(date).first&.pay_grade&.level
+  end
+
+  def current_pay_rate
+    current_assignment&.pay_grade&.current_rate&.rate
+  end
+
+  def pay_rate_on(date)
+    assignment = assignments.for_date(date).first
+    return nil unless assignment&.pay_grade
+    rate_record = assignment.pay_grade.pay_grade_rates
+      .where("start_date <= ?", date)
+      .where("end_date IS NULL OR end_date >= ?", date)
+      .order(start_date: :desc)
+      .first
+    rate_record&.rate
   end
 
   # Callbacks

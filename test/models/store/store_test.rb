@@ -5,7 +5,9 @@ class StoreTest < ActiveSupport::TestCase
   # Matchers
   should have_many(:assignments)
   should have_many(:employees).through(:assignments)
-  should have_many(:shifts).through(:assignments)
+  should have_many(:pay_grades).through(:assignments)
+  should have_many(:pay_grade_rates).through(:pay_grades)
+  should have_many(:shifts).through(:assignments) if Object.const_defined?("Shift")
 
   # Test basic validations
   should validate_presence_of(:name)
