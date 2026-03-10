@@ -8,3 +8,4 @@ test/models/assignment/assignment_callback_test.rb,ChatGPT,Assignment callback,A
 test/sets/assignments.rb,ChatGPT,Assignment context,Add pay_grade to all assignment creates (use @c1 or fallback)
 test/sets/pay_grades.rb,ChatGPT,Pay grade context,Fix active flag: add active: true for @m1 @m2 @c1 @c2 @c3 so assignments validate
 test/sets/abilities.rb,ChatGPT,Ability constant,Use ::Ability.new(...) so constant resolves to top-level Ability class
+app/models/pay_grade.rb; app/models/employee.rb; app/models/store.rb; lib/tasks/helpers/*.rb; lib/tasks/populator.rb,ChatGPT,Checkpoint fixes,Add missing PayGrade relationships (Employee/Store to pay_grades + pay_grade_rates); ensure PayGrade cannot be destroyed; fix Zeitwerk constant naming under lib/tasks so tests/boot don’t error
