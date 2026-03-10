@@ -6,6 +6,8 @@ class Store < ApplicationRecord
   # Relationships
   has_many :assignments
   has_many :employees, through: :assignments
+  has_many :pay_grades, through: :assignments
+  has_many :pay_grade_rates, through: :pay_grades
   has_many :shifts, through: :assignments if Object.const_defined?("Shift")
   
 

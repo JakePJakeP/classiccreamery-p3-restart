@@ -1,5 +1,6 @@
-module Populator
-  module ShiftJobs
+module Tasks
+  module Helpers
+    module ShiftJobs
 
     def create_shift_jobs_for_past_shifts
       all_past_shifts = Shift.past.all
@@ -13,5 +14,10 @@ module Populator
       end
     end
 
+    end
   end
+end
+
+module Populator
+  ShiftJobs = Tasks::Helpers::ShiftJobs unless const_defined?(:ShiftJobs)
 end

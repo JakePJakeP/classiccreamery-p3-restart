@@ -1,5 +1,6 @@
-module Populator
-  module Shifts
+module Tasks
+  module Helpers
+    module Shifts
 
     def create_shifts_for(all_employees)
       count = 0
@@ -35,5 +36,10 @@ module Populator
       end
     end
 
+    end
   end
+end
+
+module Populator
+  Shifts = Tasks::Helpers::Shifts unless const_defined?(:Shifts)
 end

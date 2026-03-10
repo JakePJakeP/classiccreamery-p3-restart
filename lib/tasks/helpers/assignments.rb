@@ -1,5 +1,6 @@
-module Populator
-  module Assignments
+module Tasks
+  module Helpers
+    module Assignments
 
     def create_assignments_for(all_employees)
       pay_grade1 = PayGrade.where(level: 'C1').first
@@ -30,5 +31,10 @@ module Populator
         end
       end
     end
+    end
   end
+end
+
+module Populator
+  Assignments = Tasks::Helpers::Assignments unless const_defined?(:Assignments)
 end

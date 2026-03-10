@@ -17,3 +17,7 @@ module Populator
   include Populator::Shifts
   include Populator::ShiftJobs
 end
+
+module Tasks
+  Populator = ::Populator
+end

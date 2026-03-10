@@ -9,6 +9,8 @@ class Employee < ApplicationRecord
   # Relationships
   has_many :assignments, dependent: :destroy
   has_many :stores, through: :assignments
+  has_many :pay_grades, through: :assignments
+  has_many :pay_grade_rates, through: :pay_grades
 
   # Enums
   enum :role, { employee: 1, manager: 2, admin: 3 }, scopes: false, default: :employee, suffix: true

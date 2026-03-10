@@ -4,7 +4,7 @@ class PayGrade < ApplicationRecord
 
   # Relationships
   has_many :assignments
-  has_many :pay_grade_rates if Object.const_defined?("PayGradeRate")
+  has_many :pay_grade_rates
 
   # Scopes
   scope :alphabetical, -> { order(:level) }
@@ -15,8 +15,11 @@ class PayGrade < ApplicationRecord
   
   # Other Methods
   def current_rate
-    return nil unless Object.const_defined?("PayGradeRate")
-    pay_grade_rates.where("start_date <= ?", Date.current).where("end_date IS NULL OR end_date >= ?", Date.current).first
+    pay_grade_rates
+      .where("start_date <= ?", Date.current)
+      .where("end_date IS NULL OR end_date >= ?", Date.current)
+      .order(start_date: :desc)
+      .first
   end
 
   # Callbacks
@@ -25,7 +28,7 @@ class PayGrade < ApplicationRecord
   private
 
   def prevent_destroy
-      errors.add(:base, "Pay grades cannot be destroyed")
-      throw(:abort)
+    errors.add(:base, "Pay grades cannot be destroyed")
+    throw(:abort)
   end
 end
