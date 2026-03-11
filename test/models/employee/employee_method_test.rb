@@ -44,6 +44,13 @@ class EmployeeMethodTest < ActiveSupport::TestCase
       deny @cindy.over_18?
     end
 
+    # FAQ: age method is on Employee model, not Shifts
+    should "have age method that returns employee age from date_of_birth" do
+      assert_respond_to @alex, :age
+      assert @ed.age.is_a?(Integer) if @ed.date_of_birth.present?
+      assert_nil FactoryBot.build(:employee, date_of_birth: nil).age
+    end
+
     # test the method 'current_assignment'
     should "shows return employee's current assignment, if it exists" do
       create_stores

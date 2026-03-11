@@ -16,6 +16,7 @@ class EmployeeTest < ActiveSupport::TestCase
   should validate_presence_of(:role)
   should validate_presence_of(:username)
   should validate_presence_of(:password).on(:create)
+  should validate_presence_of(:password_confirmation).on(:create)
   should validate_confirmation_of(:password)
   should validate_uniqueness_of(:username).case_insensitive
   # tests for password length

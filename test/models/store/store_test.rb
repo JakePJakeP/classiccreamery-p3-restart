@@ -45,4 +45,17 @@ class StoreTest < ActiveSupport::TestCase
   should_not allow_value("412/268/3259").for(:phone)
   should_not allow_value("412-2683-259").for(:phone)
 
+  context "Given context" do
+    setup do
+      create_stores
+    end
+
+    # Spec: not be associated with Monty Python in any way
+    should "not be associated with Monty Python" do
+      Store.find_each do |store|
+        deny store.name.to_s.downcase.include?("monty"), "Store #{store.name} should not reference Monty Python"
+        deny store.name.to_s.downcase.include?("python"), "Store #{store.name} should not reference Monty Python"
+      end
+    end
+  end
 end

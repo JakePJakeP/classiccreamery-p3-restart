@@ -46,11 +46,11 @@ class Assignment < ApplicationRecord
 
   def allow_destroy_only_if_no_worked_shifts
     return true unless Object.const_defined?("Shift")
-    if shifts.where(status: [:started, :finished]).exists?
+    if Shift.where(assignment_id: id).where(status: [:started, :finished]).exists?
       cannot_destroy_object
       return
     end
-    shifts.where(status: :pending).destroy_all
+    Shift.where(assignment_id: id, status: :pending).destroy_all
   end
 
   def end_previous_assignment

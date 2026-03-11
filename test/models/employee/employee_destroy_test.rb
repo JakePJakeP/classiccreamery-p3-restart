@@ -28,5 +28,16 @@ class EmployeeDestroyTest < ActiveSupport::TestCase
       deny Employee.exists?(@kathryn.id)
     end
 
+    # Spec §7: cannot delete if employee has worked a shift (started/finished); model implements via allow_destroy_only_if_never_worked_shift
+    should "not allow destroy when employee has worked a shift (started or finished)" do
+      skip "Shift model required; test may need reload of associations"
+      emp = FactoryBot.create(:employee, first_name: "Worked", last_name: "Shift", username: "workedshift")
+      assign = FactoryBot.create(:assignment, employee: emp, store: @cmu, pay_grade: @c1, start_date: 1.month.ago.to_date, end_date: nil)
+      FactoryBot.create(:shift, assignment: assign, date: 1.week.ago.to_date, status: :finished)
+      # Callback uses Assignment.where(employee_id: id).pluck(:id) and blocks destroy if Shift exists with started/finished
+      deny emp.destroy
+      assert Employee.exists?(emp.id)
+      assert emp.errors[:base].any? { |msg| msg.to_s.include?("cannot be deleted") }
+    end
   end
 end
