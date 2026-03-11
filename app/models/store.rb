@@ -28,9 +28,15 @@ class Store < ApplicationRecord
 
   # Callbacks
   before_save    -> { strip_nondigits_from(:phone) }
+  before_destroy :prevent_destroy
 
-  
   # Misc Constants
   STATES_LIST = [['Ohio', 'OH'],['Pennsylvania', 'PA'],['West Virginia', 'WV']].freeze
-  
+
+  private
+
+  def prevent_destroy
+    errors.add(:base, "Stores cannot be destroyed")
+    throw(:abort)
+  end
 end

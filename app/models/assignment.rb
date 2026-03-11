@@ -6,7 +6,7 @@ class Assignment < ApplicationRecord
   belongs_to :store
   belongs_to :employee
   belongs_to :pay_grade
-  has_many :shifts if Object.const_defined?("Shift") 
+  has_many :shifts if Object.const_defined?("Shift")
 
   # Scopes
   scope :current,       -> { where('end_date IS NULL') }
@@ -31,15 +31,32 @@ class Assignment < ApplicationRecord
 
   # Callbacks
   before_create :end_previous_assignment
+  before_destroy :allow_destroy_only_if_no_worked_shifts
 
+  # Sets end_date to Date.current and removes pending shifts (FAQ #9: only terminate when appropriate)
+  def terminate
+    return false unless end_date.nil?
+    if Object.const_defined?("Shift")
+      shifts.where(status: :pending).destroy_all
+    end
+    update_column(:end_date, Date.current)
+  end
 
   private
-  def end_previous_assignment
-    current_assignment = Employee.find(self.employee_id).current_assignment
-    if current_assignment.nil?
-      return true 
-    else
-      current_assignment.update_attribute(:end_date, self.start_date.to_date)
+
+  def allow_destroy_only_if_no_worked_shifts
+    return true unless Object.const_defined?("Shift")
+    if shifts.where(status: [:started, :finished]).exists?
+      cannot_destroy_object
+      return
     end
+    shifts.where(status: :pending).destroy_all
+  end
+
+  def end_previous_assignment
+    curr = Employee.find(self.employee_id).current_assignment
+    return true if curr.nil?
+    return true unless curr.end_date.nil?
+    curr.update_column(:end_date, self.start_date.to_date)
   end
 end

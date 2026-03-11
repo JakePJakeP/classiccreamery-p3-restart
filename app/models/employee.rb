@@ -28,8 +28,9 @@ class Employee < ApplicationRecord
   # Validations
   validates_presence_of :first_name, :last_name, :ssn, :date_of_birth, :phone, :role, :username
   validates_presence_of :password, on: :create
-  validates_confirmation_of :password
-  validates_length_of :password, minimum: 4, allow_blank: true
+  validates_presence_of :password_confirmation, on: :create
+  validates_confirmation_of :password, message: "does not match"
+  validates_length_of :password, minimum: 4, message: "must be at least 4 characters long", allow_blank: true
   validates_date :date_of_birth, :on_or_before => lambda { 14.years.ago }, on_or_before_message: 'must be at least 14 years old'
   validates_format_of :phone, with: /\A(\d{10}|\(?\d{3}\)?[-. ]\d{3}[-.]\d{4})\z/, message: 'should be 10 digits (area code needed) and delimited with dashes only'
   validates_format_of :ssn, with: /\A\d{3}[- ]?\d{2}[- ]?\d{4}\z/, message: 'should be 9 digits and delimited with dashes only'
@@ -47,6 +48,12 @@ class Employee < ApplicationRecord
 
   def over_18?
     date_of_birth.to_date < 18.years.ago.to_date
+  end
+
+  def age
+    return nil unless date_of_birth.present?
+    now = Date.current
+    now.year - date_of_birth.year - (date_of_birth.to_date.change(year: now.year) > now ? 1 : 0)
   end
 
   def current_assignment

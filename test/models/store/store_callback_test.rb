@@ -17,5 +17,10 @@ class StoreCallbackTest < ActiveSupport::TestCase
       assert_equal "4122688211", @oakland.phone
     end
 
+    should "not allow store to be destroyed" do
+      deny @oakland.destroy
+      assert @oakland.errors.added?(:base, "Stores cannot be destroyed")
+      assert Store.exists?(@oakland.id)
+    end
   end
 end
